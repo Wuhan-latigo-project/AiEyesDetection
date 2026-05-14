@@ -34,6 +34,7 @@ jobs:
         pip install mediapipe
         pip install opencv-python
         pip install numpy
+        pip install zstandard
     
     - name: Verify files
       run: |
@@ -46,6 +47,7 @@ jobs:
       run: |
         python -m nuitka --standalone --onefile `
           --windows-console-mode=attach `
+          --assume-yes-for-downloads `
           --nofollow-import-to=torch `
           --nofollow-import-to=tensorflow `
           --nofollow-import-to=matplotlib `
