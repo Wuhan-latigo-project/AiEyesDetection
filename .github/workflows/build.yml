@@ -3,7 +3,7 @@ name: Build Ai Eyes Detection EXE
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch:  
+  workflow_dispatch:
 
 jobs:
   build:
@@ -37,9 +37,10 @@ jobs:
     
     - name: Verify files
       run: |
-        echo "Checking required files..."
-        if exist "main.py" (echo [OK] main.py found) else (echo [ERROR] main.py missing & exit /b 1)
-        if exist "face_landmarker.task" (echo [OK] face_landmarker.task found) else (echo [ERROR] face_landmarker.task missing & exit /b 1)
+        Write-Host "Checking required files..."
+        if (Test-Path "main.py") { Write-Host "[OK] main.py found" } else { Write-Host "[ERROR] main.py missing"; exit 1 }
+        if (Test-Path "face_landmarker.task") { Write-Host "[OK] face_landmarker.task found" } else { Write-Host "[ERROR] face_landmarker.task missing"; exit 1 }
+      shell: pwsh
     
     - name: Build with Nuitka
       run: |
@@ -62,8 +63,9 @@ jobs:
     
     - name: List build output
       run: |
-        echo "Build output:"
-        dir main.dist
+        Write-Host "Build output:"
+        Get-ChildItem main.dist
+      shell: pwsh
     
     - name: Upload EXE artifact
       uses: actions/upload-artifact@v4
@@ -71,9 +73,3 @@ jobs:
         name: AiEyesDetection-Windows
         path: main.dist/AiEyesDetection.exe
         retention-days: 30
-
-    - name: Upload success notification
-      if: success()
-      run: |
-        echo " BUILD SUCCESSFUL!"
-        echo "File: AiEyesDetection.exe"
