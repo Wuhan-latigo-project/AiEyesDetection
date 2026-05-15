@@ -65,13 +65,19 @@ jobs:
     
     - name: List build output
       run: |
-        Write-Host "Build output:"
-        Get-ChildItem main.dist
+        Write-Host "Build output in current directory:"
+        Get-ChildItem . -Filter "*.exe"
+        Write-Host ""
+        Write-Host "Build output in main.dist folder:"
+        if (Test-Path "main.dist") { Get-ChildItem main.dist -Filter "*.exe" }
       shell: pwsh
     
     - name: Upload EXE artifact
       uses: actions/upload-artifact@v4
       with:
         name: AiEyesDetection-Windows
-        path: main.dist/AiEyesDetection.exe
+        path: |
+          AiEyesDetection.exe
+          main.dist/AiEyesDetection.exe
         retention-days: 30
+        if-no-files-found: warn
